@@ -1,0 +1,20 @@
+name: AESKAR public container
+on:
+  push:
+    tags: [aeskar-work-pool-v1]
+  workflow_call:
+permissions: {}
+jobs:
+  qualify:
+    runs-on:
+      group: AESKAR Public Workload Pool
+      labels: aeskar-public-container
+    timeout-minutes: 5
+    steps:
+      - name: Check the disposable build environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(nproc)" -eq 8
+          docker info --format 'Docker server {{.ServerVersion}}'
+          test -z "$(docker ps -aq)"
